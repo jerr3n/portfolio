@@ -1,0 +1,35 @@
+name: workflow.yml
+on: [ push ]
+
+jobs:
+  build:
+    name: Build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+      - name: Set up bun
+        uses: oven-sh/setup-bun@v2
+      - name: Install deps
+        run: bun i
+      - name: Build (hopefully)
+        run: bun --bun run build
+
+  mirror:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Mirror repository
+        env:
+          FORGEJO_TOKEN: ${{ secrets.FORGEJO_TOKEN }}
+        run: |
+          git clone --mirror \
+            "https://github.com/${{ github.repository }}.git" \
+            repo.git
+          
+          cd repo.git
+          
+          git remote set-url --push origin \
+            "https://jerren:${FORGEJO_TOKEN}@git.jerren.xyz/jerren/${{ github.event.repository.name }}.git"
+          
+          git push --mirror

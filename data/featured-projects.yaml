@@ -1,0 +1,13 @@
+- name: "Shoes"
+  description: A Roblox socket that doesn't use long-polling.
+  langs:
+    - luau
+    - go
+    - sqlite
+  at:
+    - icon: github
+      name: Repository
+      url: https://github.com/jerr3n/shoes
+    - icon: git
+      name: Mirror
+      url: https://git.jerren.xyz/
