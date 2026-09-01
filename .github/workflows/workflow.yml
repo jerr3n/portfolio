@@ -20,16 +20,10 @@ jobs:
 
     steps:
       - name: Mirror repository
-        env:
-          FORGEJO_TOKEN: ${{ secrets.FORGEJO_TOKEN }}
-        run: |
-          git clone --mirror \
-            "https://github.com/${{ github.repository }}.git" \
-            repo.git
-          
-          cd repo.git
-          
-          git remote set-url --push origin \
-            "https://jerren:${FORGEJO_TOKEN}@git.jerren.xyz/jerren/${{ github.event.repository.name }}.git"
-          
-          git push --mirror
+        uses: cssnr/mirror-repository-action@v1
+        with:
+          host: https://git.jerren.xyz
+          owner: jerren
+          repo: ${{ github.event.repository.name }}
+          username: jerren
+          password: ${{ secrets.FORGEJO_TOKEN }}
