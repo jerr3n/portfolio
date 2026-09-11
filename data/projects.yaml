@@ -1,0 +1,22 @@
+- name: Shoes
+  description: A Roblox socket that doesn't use long-polling.
+  languages:
+    - luau
+    - go
+    - sqlite
+  at:
+    - icon: github
+      name: Repository
+      url: https://github.com/jerr3n/shoes
+    - icon: git
+      name: Mirror
+      url: https://git.jerren.xyz/jerren/shoes
+- name: Boom
+  description: "A Roblox logging library that is memory efficient, CPU efficient, easy to use, and fast. Built using the principles of [Zap](https://github.com/uber-go/zap)."
+  languages:
+    - luau
+  at:
+    - icon: github
+      name: Repository
+      url: https://github.com/jerr3n/shoes
+      
